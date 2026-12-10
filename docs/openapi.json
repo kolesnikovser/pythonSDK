@@ -1,0 +1,1950 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Metagraph · локальный профиль для тестирования SDK",
+    "description": "Тестовый контракт по PDF API v1.0.0. Допущения перечислены в docs/contract.md. Не является официальной спецификацией центрального хранилища.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/revisions/head": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Head",
+        "operationId": "head_api_v1_revisions_head_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RevisionInfo"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/elements": {
+      "post": {
+        "tags": [
+          "Elements"
+        ],
+        "summary": "Create",
+        "operationId": "create_api_v1_elements_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateElement"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Mutation"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/elements/{id}": {
+      "get": {
+        "tags": [
+          "Elements"
+        ],
+        "summary": "Read",
+        "operationId": "read_api_v1_elements__id__get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          },
+          {
+            "name": "revision",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 18446744073709551615,
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Revision"
+            }
+          },
+          {
+            "name": "includeChildren",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true,
+              "title": "Includechildren"
+            }
+          },
+          {
+            "name": "includeLinks",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Includelinks"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Element"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Elements"
+        ],
+        "summary": "Patch",
+        "operationId": "patch_api_v1_elements__id__patch",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateElement"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Mutation"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/links": {
+      "post": {
+        "tags": [
+          "Links"
+        ],
+        "summary": "Link",
+        "operationId": "link_api_v1_links_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LinkInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Mutation"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/elements/{id}/subgraph": {
+      "get": {
+        "tags": [
+          "Elements"
+        ],
+        "summary": "Subgraph",
+        "operationId": "subgraph_api_v1_elements__id__subgraph_get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          },
+          {
+            "name": "revision",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 18446744073709551615,
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Revision"
+            }
+          },
+          {
+            "name": "maxDepth",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 10,
+              "minimum": 1,
+              "default": 2,
+              "title": "Maxdepth"
+            }
+          },
+          {
+            "name": "followContainment",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true,
+              "title": "Followcontainment"
+            }
+          },
+          {
+            "name": "followEdges",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true,
+              "title": "Followedges"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Subgraph"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/query/structured": {
+      "post": {
+        "tags": [
+          "Queries"
+        ],
+        "summary": "Structured",
+        "operationId": "structured_api_v1_query_structured_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Query"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueryResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/multidimensional/keys/intern": {
+      "post": {
+        "tags": [
+          "Keys"
+        ],
+        "summary": "Intern",
+        "operationId": "intern_api_v1_multidimensional_keys_intern_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KeyInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Key"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/multidimensional/slice": {
+      "post": {
+        "tags": [
+          "Keys"
+        ],
+        "summary": "Slice Keys",
+        "operationId": "slice_keys_api_v1_multidimensional_slice_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Slice"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SliceResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/history/elements/{id}": {
+      "get": {
+        "tags": [
+          "History"
+        ],
+        "summary": "History",
+        "operationId": "history_api_v1_history_elements__id__get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          },
+          {
+            "name": "fromRevision",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 18446744073709551615,
+              "minimum": 0,
+              "default": 0,
+              "title": "Fromrevision"
+            }
+          },
+          {
+            "name": "toRevision",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 18446744073709551615,
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Torevision"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/History"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/memory/items": {
+      "post": {
+        "tags": [
+          "Memory"
+        ],
+        "summary": "Put",
+        "operationId": "put_api_v1_memory_items_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MemoryPut"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemoryItem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Stale revision"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/memory/search": {
+      "post": {
+        "tags": [
+          "Memory"
+        ],
+        "summary": "Search",
+        "operationId": "search_api_v1_memory_search_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MemorySearch"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/MemoryItem"
+                  },
+                  "type": "array",
+                  "title": "Response Search Api V1 Memory Search Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/proposals": {
+      "post": {
+        "tags": [
+          "Proposals"
+        ],
+        "summary": "Propose",
+        "operationId": "propose_api_v1_proposals_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProposalInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Proposal"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/proposals/{proposalId}/decision": {
+      "post": {
+        "tags": [
+          "Proposals"
+        ],
+        "summary": "Decision",
+        "operationId": "decision_api_v1_proposals__proposalId__decision_post",
+        "parameters": [
+          {
+            "name": "proposalId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Proposalid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Decision"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Proposal"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Stale revision or decision already taken"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/events/stream": {
+      "get": {
+        "tags": [
+          "Events"
+        ],
+        "summary": "Events",
+        "operationId": "events_api_v1_events_stream_get",
+        "parameters": [
+          {
+            "name": "sinceRevision",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 18446744073709551615,
+              "minimum": 0,
+              "title": "Sincerevision"
+            }
+          },
+          {
+            "name": "eventTypes",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Eventtypes"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Event"
+                  },
+                  "title": "Response Events Api V1 Events Stream Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CreateElement": {
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "attributes": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/TypedLiteral"
+            },
+            "type": "object",
+            "title": "Attributes",
+            "default": {}
+          },
+          "children": {
+            "items": {
+              "$ref": "#/components/schemas/GepId"
+            },
+            "type": "array",
+            "title": "Children",
+            "default": []
+          },
+          "author": {
+            "type": "string",
+            "title": "Author",
+            "default": "python-sdk"
+          },
+          "comment": {
+            "type": "string",
+            "title": "Comment",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "title": "CreateElement"
+      },
+      "Decision": {
+        "properties": {
+          "approve": {
+            "type": "boolean",
+            "title": "Approve"
+          },
+          "author": {
+            "$ref": "#/components/schemas/Identifier",
+            "default": "reviewer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "approve"
+        ],
+        "title": "Decision"
+      },
+      "Element": {
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/GepId"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/Revision"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "Atom",
+              "Literal",
+              "Pair",
+              "Key"
+            ],
+            "title": "Kind"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "attributes": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/TypedLiteral"
+            },
+            "type": "object",
+            "title": "Attributes",
+            "default": {}
+          },
+          "children": {
+            "items": {
+              "$ref": "#/components/schemas/GepId"
+            },
+            "type": "array",
+            "title": "Children",
+            "default": []
+          },
+          "links": {
+            "items": {
+              "$ref": "#/components/schemas/Link"
+            },
+            "type": "array",
+            "title": "Links",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "revision",
+          "kind",
+          "type"
+        ],
+        "title": "Element"
+      },
+      "Event": {
+        "properties": {
+          "eventId": {
+            "type": "string",
+            "title": "Eventid"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/Revision"
+          },
+          "eventType": {
+            "type": "string",
+            "title": "Eventtype"
+          },
+          "subjectId": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GepId"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Subjectid"
+          },
+          "timestampUtc": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Timestamputc"
+          },
+          "payload": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/JsonValue"
+            },
+            "type": "object",
+            "title": "Payload",
+            "default": {}
+          }
+        },
+        "type": "object",
+        "required": [
+          "eventId",
+          "revision",
+          "eventType",
+          "subjectId",
+          "timestampUtc"
+        ],
+        "title": "Event"
+      },
+      "Filter": {
+        "properties": {
+          "field": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "operator": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "value": {
+            "$ref": "#/components/schemas/JsonValue"
+          }
+        },
+        "type": "object",
+        "required": [
+          "field",
+          "operator",
+          "value"
+        ],
+        "title": "Filter"
+      },
+      "GepId": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "maximum": 1.8446744073709552e+19,
+            "minimum": 0.0
+          },
+          {
+            "type": "string",
+            "pattern": "^(?:[A-Za-z]+#)?[0-9]+$"
+          }
+        ]
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Health": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "engine": {
+            "type": "string",
+            "title": "Engine"
+          },
+          "headRevision": {
+            "$ref": "#/components/schemas/Revision"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "engine",
+          "headRevision"
+        ],
+        "title": "Health"
+      },
+      "History": {
+        "properties": {
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/Event"
+            },
+            "type": "array",
+            "title": "Events"
+          }
+        },
+        "type": "object",
+        "required": [
+          "events"
+        ],
+        "title": "History"
+      },
+      "Identifier": {
+        "type": "string",
+        "maxLength": 256,
+        "minLength": 1
+      },
+      "JsonValue": {},
+      "Key": {
+        "properties": {
+          "keyId": {
+            "$ref": "#/components/schemas/GepId"
+          },
+          "elementIds": {
+            "items": {
+              "$ref": "#/components/schemas/GepId"
+            },
+            "type": "array",
+            "title": "Elementids",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "keyId"
+        ],
+        "title": "Key"
+      },
+      "KeyInput": {
+        "properties": {
+          "pairs": {
+            "items": {
+              "$ref": "#/components/schemas/Pair"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Pairs"
+          },
+          "elementId": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GepId"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "pairs"
+        ],
+        "title": "KeyInput"
+      },
+      "Link": {
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "fromId": {
+            "$ref": "#/components/schemas/GepId"
+          },
+          "toId": {
+            "$ref": "#/components/schemas/GepId"
+          },
+          "sourcePort": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sourceport"
+          },
+          "targetPort": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Targetport"
+          },
+          "active": {
+            "type": "boolean",
+            "title": "Active",
+            "default": true
+          },
+          "revision": {
+            "$ref": "#/components/schemas/Revision"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "fromId",
+          "toId",
+          "revision"
+        ],
+        "title": "Link"
+      },
+      "LinkInput": {
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "fromId": {
+            "$ref": "#/components/schemas/GepId"
+          },
+          "toId": {
+            "$ref": "#/components/schemas/GepId"
+          },
+          "sourcePort": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sourceport"
+          },
+          "targetPort": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Targetport"
+          },
+          "active": {
+            "type": "boolean",
+            "title": "Active",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "fromId",
+          "toId"
+        ],
+        "title": "LinkInput"
+      },
+      "MemoryItem": {
+        "properties": {
+          "scope": {
+            "$ref": "#/components/schemas/Scope"
+          },
+          "memoryKind": {
+            "$ref": "#/components/schemas/MemoryKind",
+            "default": "Semantic"
+          },
+          "key": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "content": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Content"
+          },
+          "structuredFact": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/TypedLiteral"
+            },
+            "type": "object",
+            "title": "Structuredfact",
+            "default": {}
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tags",
+            "default": []
+          },
+          "source": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "author": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "expectedRevision": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Revision"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "deleted": {
+            "type": "boolean",
+            "title": "Deleted",
+            "default": false
+          },
+          "id": {
+            "$ref": "#/components/schemas/GepId"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/Revision"
+          },
+          "createdAtUtc": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Createdatutc"
+          },
+          "updatedAtUtc": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updatedatutc"
+          },
+          "score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score"
+          }
+        },
+        "type": "object",
+        "required": [
+          "scope",
+          "key",
+          "content",
+          "source",
+          "author",
+          "id",
+          "revision",
+          "createdAtUtc",
+          "updatedAtUtc"
+        ],
+        "title": "MemoryItem"
+      },
+      "MemoryKind": {
+        "type": "string",
+        "enum": [
+          "Working",
+          "Episodic",
+          "Semantic"
+        ]
+      },
+      "MemoryPut": {
+        "properties": {
+          "scope": {
+            "$ref": "#/components/schemas/Scope"
+          },
+          "memoryKind": {
+            "$ref": "#/components/schemas/MemoryKind",
+            "default": "Semantic"
+          },
+          "key": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "content": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Content"
+          },
+          "structuredFact": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/TypedLiteral"
+            },
+            "type": "object",
+            "title": "Structuredfact",
+            "default": {}
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tags",
+            "default": []
+          },
+          "source": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "author": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "expectedRevision": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Revision"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "deleted": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deleted"
+          }
+        },
+        "type": "object",
+        "required": [
+          "scope",
+          "key",
+          "content",
+          "source",
+          "author"
+        ],
+        "title": "MemoryPut"
+      },
+      "MemorySearch": {
+        "properties": {
+          "scope": {
+            "$ref": "#/components/schemas/Scope"
+          },
+          "key": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Identifier"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "query": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Query"
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tags",
+            "default": []
+          },
+          "limit": {
+            "type": "integer",
+            "maximum": 1000.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "default": 10
+          },
+          "includeDeleted": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Includedeleted"
+          }
+        },
+        "type": "object",
+        "required": [
+          "scope"
+        ],
+        "title": "MemorySearch"
+      },
+      "Mutation": {
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/GepId"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/Revision"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "revision"
+        ],
+        "title": "Mutation"
+      },
+      "Operation": {
+        "properties": {
+          "op": {
+            "type": "string",
+            "const": "patch",
+            "title": "Op",
+            "default": "patch"
+          },
+          "id": {
+            "$ref": "#/components/schemas/GepId"
+          },
+          "patch": {
+            "$ref": "#/components/schemas/UpdateElement"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "patch"
+        ],
+        "title": "Operation"
+      },
+      "Pair": {
+        "properties": {
+          "axis": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "value": {
+            "$ref": "#/components/schemas/TypedLiteral"
+          }
+        },
+        "type": "object",
+        "required": [
+          "axis",
+          "value"
+        ],
+        "title": "Pair"
+      },
+      "Proposal": {
+        "properties": {
+          "agentId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "baseRevision": {
+            "$ref": "#/components/schemas/Revision"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "operations": {
+            "items": {
+              "$ref": "#/components/schemas/Operation"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Operations"
+          },
+          "proposalId": {
+            "type": "string",
+            "title": "Proposalid"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "Pending",
+              "Approved",
+              "Rejected"
+            ],
+            "title": "Status"
+          },
+          "revision": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Revision"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "agentId",
+          "baseRevision",
+          "reason",
+          "operations",
+          "proposalId",
+          "status"
+        ],
+        "title": "Proposal"
+      },
+      "ProposalInput": {
+        "properties": {
+          "agentId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "baseRevision": {
+            "$ref": "#/components/schemas/Revision"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "operations": {
+            "items": {
+              "$ref": "#/components/schemas/Operation"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Operations"
+          }
+        },
+        "type": "object",
+        "required": [
+          "agentId",
+          "baseRevision",
+          "reason",
+          "operations"
+        ],
+        "title": "ProposalInput"
+      },
+      "Query": {
+        "properties": {
+          "elementType": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Elementtype"
+          },
+          "filters": {
+            "items": {
+              "$ref": "#/components/schemas/Filter"
+            },
+            "type": "array",
+            "title": "Filters",
+            "default": []
+          },
+          "traversals": {
+            "items": {
+              "additionalProperties": {
+                "$ref": "#/components/schemas/JsonValue"
+              },
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Traversals",
+            "default": []
+          },
+          "selectFields": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Selectfields",
+            "default": []
+          },
+          "groupByFields": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Groupbyfields",
+            "default": []
+          },
+          "aggregates": {
+            "items": {
+              "additionalProperties": {
+                "$ref": "#/components/schemas/JsonValue"
+              },
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Aggregates",
+            "default": []
+          },
+          "orderBy": {
+            "items": {
+              "additionalProperties": {
+                "$ref": "#/components/schemas/JsonValue"
+              },
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Orderby",
+            "default": []
+          },
+          "skip": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Skip",
+            "default": 0
+          },
+          "take": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Take",
+            "default": 100
+          },
+          "revision": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Revision"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "title": "Query"
+      },
+      "QueryResult": {
+        "properties": {
+          "rows": {
+            "items": {
+              "additionalProperties": {
+                "$ref": "#/components/schemas/JsonValue"
+              },
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Rows"
+          },
+          "revision": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Revision"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "rows"
+        ],
+        "title": "QueryResult"
+      },
+      "Revision": {
+        "type": "integer",
+        "maximum": 1.8446744073709552e+19,
+        "minimum": 0.0
+      },
+      "RevisionInfo": {
+        "properties": {
+          "revision": {
+            "$ref": "#/components/schemas/Revision"
+          },
+          "committedAtUtc": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Committedatutc"
+          },
+          "author": {
+            "type": "string",
+            "title": "Author",
+            "default": ""
+          },
+          "comment": {
+            "type": "string",
+            "title": "Comment",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "revision",
+          "committedAtUtc"
+        ],
+        "title": "RevisionInfo"
+      },
+      "Scope": {
+        "properties": {
+          "agentId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "userId": {
+            "$ref": "#/components/schemas/Identifier"
+          },
+          "sessionId": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Identifier"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "taskId": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Identifier"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "agentId",
+          "userId"
+        ],
+        "title": "Scope"
+      },
+      "Slice": {
+        "properties": {
+          "mustContainPairs": {
+            "items": {
+              "$ref": "#/components/schemas/Pair"
+            },
+            "type": "array",
+            "title": "Mustcontainpairs"
+          }
+        },
+        "type": "object",
+        "required": [
+          "mustContainPairs"
+        ],
+        "title": "Slice"
+      },
+      "SliceResult": {
+        "properties": {
+          "keys": {
+            "items": {
+              "$ref": "#/components/schemas/Key"
+            },
+            "type": "array",
+            "title": "Keys"
+          }
+        },
+        "type": "object",
+        "required": [
+          "keys"
+        ],
+        "title": "SliceResult"
+      },
+      "Subgraph": {
+        "properties": {
+          "rootId": {
+            "$ref": "#/components/schemas/GepId"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/Revision"
+          },
+          "elements": {
+            "items": {
+              "$ref": "#/components/schemas/Element"
+            },
+            "type": "array",
+            "title": "Elements"
+          },
+          "links": {
+            "items": {
+              "$ref": "#/components/schemas/Link"
+            },
+            "type": "array",
+            "title": "Links",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "rootId",
+          "revision",
+          "elements"
+        ],
+        "title": "Subgraph"
+      },
+      "TypedLiteral": {
+        "properties": {
+          "dataType": {
+            "type": "string",
+            "enum": [
+              "bool",
+              "int64",
+              "decimal",
+              "float64",
+              "string",
+              "bytes",
+              "dateTime",
+              "date",
+              "time",
+              "duration",
+              "guid",
+              "gepRef"
+            ],
+            "title": "Datatype"
+          },
+          "value": {
+            "$ref": "#/components/schemas/JsonValue"
+          }
+        },
+        "type": "object",
+        "required": [
+          "dataType",
+          "value"
+        ],
+        "title": "TypedLiteral"
+      },
+      "UpdateElement": {
+        "properties": {
+          "setAttributes": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/TypedLiteral"
+            },
+            "type": "object",
+            "title": "Setattributes",
+            "default": {}
+          },
+          "removeAttributes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Removeattributes",
+            "default": []
+          },
+          "addChildren": {
+            "items": {
+              "$ref": "#/components/schemas/GepId"
+            },
+            "type": "array",
+            "title": "Addchildren",
+            "default": []
+          },
+          "removeChildren": {
+            "items": {
+              "$ref": "#/components/schemas/GepId"
+            },
+            "type": "array",
+            "title": "Removechildren",
+            "default": []
+          },
+          "author": {
+            "type": "string",
+            "title": "Author",
+            "default": "python-sdk"
+          },
+          "comment": {
+            "type": "string",
+            "title": "Comment",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "title": "UpdateElement"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

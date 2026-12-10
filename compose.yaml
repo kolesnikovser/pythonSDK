@@ -1,0 +1,17 @@
+services:
+  storage-test:
+    build: .
+    ports:
+      - "127.0.0.1:5080:5080"
+    volumes:
+      - memory-data:/app/.data
+  agent-demo:
+    build: .
+    command: ["python", "-m", "demo", "--url", "http://storage-test:5080"]
+    depends_on:
+      storage-test:
+        condition: service_healthy
+    healthcheck:
+      disable: true
+volumes:
+  memory-data:
